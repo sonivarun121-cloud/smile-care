@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile Care Dental & Implant Center | Dr. Rajvee Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0c0a;--ink2:#1c1917;--gold:#b8945a;--gold2:#d4a96a;--gold3:#f0d5a8;--sand:#f7f3ed;--sand2:#ede8e0;--white:#ffffff;--muted:#7a736a;--border:rgba(184,148,90,0.2);--border2:rgba(184,148,90,0.08);--r:6px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);overflow-x:hidden;cursor:none}
+#cursor{position:fixed;top:0;left:0;z-index:99999;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s}
+#cursor.big{width:40px;height:40px;opacity:.35}
+#intro{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;overflow:hidden}
+#intro.out{animation:introOut .9s var(--ease) forwards}
+@keyframes introOut{to{clip-path:inset(0 0 100% 0)}}
+.intro-ring{width:90px;height:90px;border-radius:50%;border:1px solid rgba(184,148,90,0.25);display:flex;align-items:center;justify-content:center;animation:ringPulse 2s ease infinite;margin-bottom:32px;position:relative}
+.intro-ring::after{content:'';width:60px;height:60px;border-radius:50%;border:1px solid rgba(184,148,90,.5);position:absolute;animation:ringPulse 2s ease infinite 0.4s}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+.intro-tooth{font-size:2rem;animation:fadeUp .8s .2s both}
+.intro-name{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:400;color:var(--white);letter-spacing:.04em;animation:fadeUp .8s .4s both;text-align:center}
+.intro-name span{color:var(--gold2);font-style:italic}
+.intro-sub{font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:10px;animation:fadeUp .8s .6s both}
+.intro-bar{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:28px;animation:barGrow 1.2s .8s var(--ease) forwards}
+@keyframes barGrow{to{width:180px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(14,12,10,0);transition:background .4s,height .4s,backdrop-filter .4s}
+nav.solid{background:rgba(14,12,10,0.94);backdrop-filter:blur(20px);height:60px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);text-decoration:none;letter-spacing:.04em;font-weight:500}
+.nav-logo em{color:var(--gold2);font-style:italic}
+.nav-links{display:flex;align-items:center;gap:2.2rem;list-style:none}
+.nav-links a{font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-book{background:transparent;border:1px solid var(--gold);color:var(--gold)!important;padding:9px 22px;border-radius:2px;font-weight:500!important;letter-spacing:.15em!important;cursor:pointer;transition:all .3s!important}
+.nav-book:hover{background:var(--gold)!important;color:var(--ink)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-nav{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;background:rgba(14,12,10,.97);padding:28px 5%;flex-direction:column;gap:20px;border-bottom:1px solid var(--border)}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+#home{height:100vh;min-height:640px;position:relative;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 8s var(--ease);filter:brightness(.38) saturate(.8)}
+.hero-slide.active img{transform:scale(1)}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,12,10,.7) 0%,transparent 60%,rgba(14,12,10,.4) 100%)}
+.hero-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6% 10%}
+.hero-eyebrow{font-size:.62rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold2);font-weight:400;margin-bottom:16px;opacity:0;animation:fadeUp .9s 2.4s both}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,8rem);font-weight:400;line-height:.95;color:var(--white);letter-spacing:-.01em;opacity:0;animation:fadeUp .9s 2.7s both}
+.hero-h1 em{color:var(--gold2);font-style:italic}
+.hero-p{margin-top:20px;font-size:clamp(.8rem,1.5vw,.95rem);color:rgba(255,255,255,.55);font-weight:300;max-width:480px;line-height:1.75;opacity:0;animation:fadeUp .9s 3s both}
+.hero-ctas{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 3.3s both}
+.btn-gold{background:linear-gradient(135deg,#9a6f3a,var(--gold2));color:var(--ink);padding:15px 36px;border-radius:2px;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;transition:all .3s;box-shadow:0 0 0 0 rgba(184,148,90,0)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(184,148,90,.45)}
+.btn-ghost{background:transparent;color:var(--white);padding:15px 36px;border-radius:2px;font-size:.72rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-dots{position:absolute;right:5%;bottom:8%;display:flex;flex-direction:column;gap:8px;z-index:3}
+.hero-dot{width:2px;height:20px;background:rgba(255,255,255,.25);cursor:pointer;transition:all .35s;border-radius:2px}
+.hero-dot.on{height:40px;background:var(--gold)}
+.dr-badge{position:absolute;left:6%;bottom:8%;z-index:3;display:flex;align-items:center;gap:14px;background:rgba(14,12,10,.72);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:4px;padding:14px 20px;opacity:0;animation:fadeUp .9s 3.5s both}
+.dr-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7a5428,var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);font-weight:700;border:2px solid var(--gold);flex-shrink:0}
+.dr-name{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);font-weight:500}
+.dr-meta{font-size:.62rem;color:var(--gold3);letter-spacing:.15em;margin-top:3px}
+.dr-stars{color:var(--gold2);font-size:.65rem;letter-spacing:2px;margin-top:4px}
+.stats{background:var(--ink2);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 28px;text-align:center;border-right:1px solid rgba(255,255,255,.06);position:relative}
+.stat:last-child{border-right:none}
+.stat::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gold);transition:width .6s var(--ease)}
+.stat.visible::before{width:60%}
+.stat-n{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:var(--gold2);font-weight:400;line-height:1}
+.stat-l{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:8px;font-weight:300}
+.sec{padding:110px 6%}
+.sec-alt{background:var(--sand2)}
+.sec-dark{background:var(--ink2)}
+.tag{display:inline-block;font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:500;border:1px solid var(--border);padding:5px 14px;border-radius:20px;margin-bottom:16px}
+.tag-dark{border-color:rgba(184,148,90,.3)}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.h2 em{font-style:italic;color:var(--gold2)}
+.h2-light{color:var(--white)}
+.rule{width:48px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 48px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.4s}.rv-d5{transition-delay:.5s}
+
+/* SERVICES */
+#services{background:var(--sand);overflow:hidden}
+.svc-intro{max-width:560px;margin-bottom:64px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:16px}
+.svc-card{position:relative;overflow:hidden;border-radius:var(--r);cursor:pointer}
+.svc-card:first-child{grid-column:span 2}
+.svc-img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease),filter .8s;filter:brightness(.55) saturate(.85)}
+.svc-card:first-child .svc-img{aspect-ratio:16/9}
+.svc-card:hover .svc-img{transform:scale(1.07);filter:brightness(.35) saturate(.7)}
+.svc-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 28px;background:linear-gradient(to top,rgba(14,12,10,.85) 0%,transparent 55%);transition:background .5s}
+.svc-card:hover .svc-body{background:linear-gradient(to top,rgba(14,12,10,.95) 0%,rgba(14,12,10,.3) 100%)}
+.svc-icon-wrap{width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,148,90,.5);display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:12px;background:rgba(14,12,10,.4);transition:background .3s,border-color .3s}
+.svc-card:hover .svc-icon-wrap{background:var(--gold);border-color:var(--gold)}
+.svc-tag-chip{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold3);font-weight:400;margin-bottom:6px}
+.svc-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:500;color:var(--white);letter-spacing:.01em}
+.svc-card:first-child .svc-name{font-size:1.6rem}
+.svc-desc{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.65;font-weight:300;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),margin .4s,opacity .4s;opacity:0;margin-top:0}
+.svc-card:hover .svc-desc{max-height:80px;opacity:1;margin-top:8px}
+.svc-arrow{font-size:.7rem;color:var(--gold2);letter-spacing:.15em;text-transform:uppercase;font-weight:500;margin-top:12px;opacity:0;transform:translateX(-8px);transition:opacity .35s,transform .35s}
+.svc-card:hover .svc-arrow{opacity:1;transform:none}
+
+/* ABOUT */
+#about{background:var(--sand2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{position:relative;height:560px}
+.about-img-main{position:absolute;top:0;left:0;width:72%;height:88%;object-fit:cover;border-radius:var(--r);filter:brightness(.9);box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.about-img-sec{position:absolute;bottom:0;right:0;width:48%;height:50%;object-fit:cover;border-radius:var(--r);border:4px solid var(--sand2);box-shadow:0 20px 60px rgba(0,0,0,.15);filter:brightness(.9)}
+.about-badge{position:absolute;top:24px;right:0;background:linear-gradient(135deg,#7a5428,var(--gold2));color:var(--ink);padding:20px 24px;border-radius:var(--r);text-align:center;min-width:110px;box-shadow:0 10px 30px rgba(184,148,90,.35)}
+.about-badge-n{font-family:'Playfair Display',serif;font-size:2.4rem;line-height:1;font-weight:700}
+.about-badge-l{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-top:4px;line-height:1.4}
+.about-body p{font-size:.86rem;line-height:1.9;color:var(--muted);font-weight:300;margin-bottom:18px}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:28px}
+.af{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--ink);font-weight:400}
+.af::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* BEFORE AFTER */
+#ba{background:var(--ink)}
+.ba-header{margin-bottom:64px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.ba-item{position:relative;overflow:hidden;cursor:pointer}
+.ba-item:first-child{grid-row:span 2}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.ba-item:first-child .ba-pair{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.ba-half{position:relative;overflow:hidden}
+.ba-half img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease),filter .7s;min-height:240px}
+.ba-item:first-child .ba-half img{min-height:300px}
+.ba-item:hover .ba-half img{transform:scale(1.06)}
+.ba-pill{position:absolute;top:12px;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:500;z-index:2}
+.ba-pill.before{left:12px;background:rgba(0,0,0,.55);color:rgba(255,255,255,.7)}
+.ba-pill.after{right:12px;background:var(--gold);color:var(--ink)}
+.ba-info{position:absolute;bottom:0;left:0;right:0;z-index:4;background:linear-gradient(to top,rgba(14,12,10,.9),transparent);padding:18px 20px 14px;transform:translateY(8px);opacity:0;transition:all .4s var(--ease)}
+.ba-item:hover .ba-info{transform:none;opacity:1}
+.ba-treatment{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white)}
+.ba-time{font-size:.66rem;color:var(--gold3);letter-spacing:.15em;margin-top:3px}
+
+/* TESTIMONIALS */
+#testi{background:var(--sand)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tc{background:var(--white);border:1px solid var(--border2);border-radius:var(--r);padding:36px 30px;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.tc:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.tc:hover::before{transform:scaleX(1)}
+.tc-q{font-family:'Playfair Display',serif;font-size:3.5rem;line-height:.6;color:var(--gold3);margin-bottom:14px}
+.tc-text{font-size:.83rem;line-height:1.82;color:var(--muted);font-weight:300;font-style:italic}
+.tc-foot{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border2)}
+.tc-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7a5428,var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.9rem;color:var(--ink);font-weight:700}
+.tc-name{font-weight:500;font-size:.82rem}
+.tc-stars{color:var(--gold);font-size:.65rem;letter-spacing:2px;margin-top:2px}
+
+/* GALLERY */
+#gallery{background:var(--ink);overflow:hidden}
+.gal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:52px}
+.gi{aspect-ratio:4/3;overflow:hidden;position:relative;cursor:pointer;border-radius:2px}
+.gi img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.7);transition:transform .7s var(--ease),filter .7s}
+.gi:hover img{transform:scale(1.08);filter:brightness(.4) saturate(.6)}
+.gi-label{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px;opacity:0;transition:opacity .35s}
+.gi:hover .gi-label{opacity:1}
+.gi-label span{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);background:rgba(14,12,10,.5);padding:5px 14px;border-radius:2px}
+
+/* CTA */
+.cta-strip{background:linear-gradient(135deg,#7a5428 0%,var(--gold2) 50%,#9a6f3a 100%);padding:80px 6%;text-align:center;position:relative;overflow:hidden}
+.cta-strip h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:400;color:var(--ink);position:relative}
+.cta-strip p{font-size:.88rem;color:rgba(14,12,10,.65);margin-top:14px;margin-bottom:36px;font-weight:300;position:relative}
+.btn-dark{background:var(--ink);color:var(--gold2);padding:16px 42px;border-radius:2px;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;position:relative}
+.btn-dark:hover{background:var(--ink2);box-shadow:0 12px 40px rgba(0,0,0,.4);transform:translateY(-2px)}
+
+/* CONTACT */
+#contact{background:var(--ink2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-body .h2{color:var(--white)}
+.contact-body p{font-size:.86rem;line-height:1.85;color:rgba(255,255,255,.45);font-weight:300;margin-top:12px;margin-bottom:36px}
+.contact-details{display:flex;flex-direction:column;gap:20px}
+.cd{display:flex;gap:14px;align-items:flex-start}
+.cd-icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:var(--gold)}
+.cd-label{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.cd-val{font-size:.84rem;color:rgba(255,255,255,.6);margin-top:3px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-g{display:flex;flex-direction:column;gap:6px}
+.cf-g label{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.cf-g input,.cf-g select,.cf-g textarea{background:rgba(255,255,255,.05);border:1px solid rgba(184,148,90,.18);border-radius:2px;padding:12px 15px;font-family:'DM Sans',sans-serif;font-size:.84rem;color:var(--white);outline:none;transition:border-color .3s;appearance:none}
+.cf-g select option{background:var(--ink2)}
+.cf-g input:focus,.cf-g select:focus,.cf-g textarea:focus{border-color:var(--gold)}
+.cf-g textarea{resize:vertical;min-height:90px}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:60px 6% 28px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.fl-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:14px;font-weight:500}
+.fl-brand em{color:var(--gold2);font-style:italic}
+.fl-desc{font-size:.76rem;line-height:1.8;color:rgba(255,255,255,.35);font-weight:300}
+.fl-title{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.fl-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fl-links a{font-size:.76rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .25s}
+.fl-links a:hover{color:var(--gold2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:.7rem;color:rgba(255,255,255,.2)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .4s}
+.modal-bg.open{opacity:1;visibility:visible}
+.modal{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);max-width:620px;width:100%;max-height:92vh;overflow-y:auto;transform:translateY(28px) scale(.97);transition:transform .4s var(--ease);position:relative}
+.modal-bg.open .modal{transform:none}
+.modal-head{padding:36px 40px 24px;border-bottom:1px solid rgba(184,148,90,.1)}
+.modal-tag2{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:400;color:var(--white)}
+.modal-x{position:absolute;top:18px;right:22px;background:none;border:none;color:rgba(255,255,255,.35);font-size:1.6rem;cursor:pointer;transition:color .2s;line-height:1}
+.modal-x:hover{color:var(--gold)}
+.modal-body{padding:28px 40px 40px}
+.mf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mf-g{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.mf-g label{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.mf-g input,.mf-g select,.mf-g textarea{background:rgba(255,255,255,.05);border:1px solid rgba(184,148,90,.18);border-radius:2px;padding:12px 15px;font-family:'DM Sans',sans-serif;font-size:.84rem;color:var(--white);outline:none;transition:border-color .3s;appearance:none}
+.mf-g select option{background:var(--ink2)}
+.mf-g input:focus,.mf-g select:focus,.mf-g textarea:focus{border-color:var(--gold)}
+.mf-g textarea{resize:vertical;min-height:86px}
+.mf-submit{width:100%;background:linear-gradient(135deg,#7a5428,var(--gold2));color:var(--ink);padding:15px;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;margin-top:4px}
+.mf-submit:hover{box-shadow:0 10px 30px rgba(184,148,90,.4);transform:translateY(-1px)}
+.success-panel{display:none;text-align:center;padding:40px 0 24px}
+.success-panel.show{display:block}
+.sp-icon{font-size:3rem;margin-bottom:16px}
+.sp-title{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold2);margin-bottom:10px}
+.sp-msg{font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.75}
+
+@media(max-width:1024px){.svc-grid{grid-template-columns:1fr 1fr}.svc-card:first-child{grid-column:span 2}.about-grid{grid-template-columns:1fr;gap:48px}.about-imgs{height:380px}.ba-grid{grid-template-columns:1fr}.ba-item:first-child{grid-row:auto}.testi-grid{grid-template-columns:1fr 1fr}.gal-strip{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1fr 1fr;gap:30px}.contact-grid{grid-template-columns:1fr;gap:48px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:none}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.svc-grid{grid-template-columns:1fr}.svc-card:first-child{grid-column:auto}.testi-grid{grid-template-columns:1fr}.gal-strip{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}.dr-badge{left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap}.hero-h1{font-size:clamp(2.5rem,11vw,5rem)}.mf-row{grid-template-columns:1fr}.modal-body{padding:24px 20px 30px}.modal-head{padding:28px 20px 20px}.cf-row{grid-template-columns:1fr}.ba-pair{grid-template-columns:1fr 1fr}.ba-item:first-child .ba-pair{grid-template-rows:1fr 1fr;grid-template-columns:1fr}.sec{padding:72px 5%}}
+@media(max-width:480px){.hero-ctas{flex-direction:column}.btn-gold,.btn-ghost{text-align:center}.stats{grid-template-columns:1fr 1fr}.about-imgs{height:320px}}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+
+<div id="intro">
+  <div class="intro-ring"><div class="intro-tooth">🦷</div></div>
+  <div class="intro-name">Smile <span>Care</span></div>
+  <div class="intro-sub">Dental &amp; Implant Center &middot; Dr. Rajvee Patel</div>
+  <div class="intro-bar"></div>
+</div>
+
+<nav id="nav">
+  <a href="#home" class="nav-logo">Smile <em>Care</em></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#ba">Results</a></li>
+    <li><a href="#testi">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="nav-book" onclick="openModal(event)">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeNav()">Home</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#ba" onclick="closeNav()">Results</a>
+  <a href="#testi" onclick="closeNav()">Reviews</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+  <a href="#" onclick="openModal(event);closeNav();" style="color:var(--gold2)">&#10022; Book Appointment</a>
+</div>
+
+<section id="home">
+  <div class="hero-slide active">
+    <img src="Gemini_Generated_Image_3jn1783jn1783jn1.png" alt="Dental Treatment">
+  </div>
+  <div class="hero-slide">
+    <img src="33d99d7e2776f5997c139215d24f2f0c.jpg" alt="Clinic Reception">
+  </div>
+  <div class="hero-slide">
+    <img src="4954f518c2adb59638f8a7c4d4604ed5.jpg" alt="Treatment Room">
+  </div>
+  <div class="hero-body">
+    <div class="hero-eyebrow">&#10022; Premium Dental Excellence &middot; Est. 2010</div>
+    <h1 class="hero-h1">Your Perfect<br><em>Smile</em> Awaits</h1>
+    <p class="hero-p">World-class implant &amp; cosmetic dentistry crafted with artistry, precision, and heartfelt care.</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="openModal(event)">Book Free Consultation</button>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot on" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+  <div class="dr-badge">
+    <div class="dr-avatar">RP</div>
+    <div>
+      <div class="dr-name">Dr. Rajvee Patel, BDS MDS</div>
+      <div class="dr-meta">15+ Years &middot; Implantologist</div>
+      <div class="dr-stars">&#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;<span style="color:rgba(255,255,255,.4);font-size:.62rem">5.0 &middot; 800+ patients</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat rv"><div class="stat-n">15+</div><div class="stat-l">Years Experience</div></div>
+  <div class="stat rv rv-d1"><div class="stat-n">5,000+</div><div class="stat-l">Happy Patients</div></div>
+  <div class="stat rv rv-d2"><div class="stat-n">2,000+</div><div class="stat-l">Implants Placed</div></div>
+  <div class="stat rv rv-d3"><div class="stat-n">100%</div><div class="stat-l">Satisfaction</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <div class="svc-intro rv">
+    <div class="tag">What We Offer</div>
+    <h2 class="h2">Premium Dental <em>Services</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card rv">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&q=80&fit=crop" alt="Dental Implants">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#129463;</div>
+        <div class="svc-tag-chip">Signature Service</div>
+        <div class="svc-name">Dental Implants</div>
+        <div class="svc-desc">Permanent, natural-looking tooth replacement using titanium implants — the gold standard in modern restorative dentistry.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+    <div class="svc-card rv rv-d1">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80&fit=crop" alt="Cosmetic Dentistry">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#10024;</div>
+        <div class="svc-tag-chip">Aesthetic</div>
+        <div class="svc-name">Cosmetic Dentistry</div>
+        <div class="svc-desc">Veneers, bonding &amp; smile makeovers crafted to perfection.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+    <div class="svc-card rv rv-d2">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1588776814546-1ffbb7e7d4fe?w=800&q=80&fit=crop" alt="Teeth Whitening">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#9889;</div>
+        <div class="svc-tag-chip">Express</div>
+        <div class="svc-name">Teeth Whitening</div>
+        <div class="svc-desc">Professional whitening delivering dramatic brightness in a single session.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+    <div class="svc-card rv rv-d1">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&q=80&fit=crop" alt="Orthodontics">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#128513;</div>
+        <div class="svc-tag-chip">Alignment</div>
+        <div class="svc-name">Orthodontics &amp; Aligners</div>
+        <div class="svc-desc">Invisible clear aligners for a straighter smile at any age.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+    <div class="svc-card rv rv-d2">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80&fit=crop" alt="Preventive Care">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#128737;</div>
+        <div class="svc-tag-chip">Preventive</div>
+        <div class="svc-name">Preventive Care</div>
+        <div class="svc-desc">Deep cleanings, check-ups and preventive care to protect your smile for life.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+    <div class="svc-card rv rv-d3">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80&fit=crop" alt="Crowns and Bridges">
+      <div class="svc-body">
+        <div class="svc-icon-wrap">&#128081;</div>
+        <div class="svc-tag-chip">Restorative</div>
+        <div class="svc-name">Crowns &amp; Bridges</div>
+        <div class="svc-desc">Precision zirconia and ceramic restorations blending seamlessly with natural teeth.</div>
+        <div class="svc-arrow">Explore &rarr;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec sec-alt">
+  <div class="about-grid">
+    <div class="about-imgs rv">
+      <img class="about-img-main" src="33d99d7e2776f5997c139215d24f2f0c.jpg" alt="Smile Care Clinic">
+      <img class="about-img-sec" src="Gemini_Generated_Image_3jn1783jn1783jn1.png" alt="Dr Rajvee Patel">
+      <div class="about-badge">
+        <div class="about-badge-n">15+</div>
+        <div class="about-badge-l">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="rv rv-d1">
+      <div class="tag">Our Story</div>
+      <h2 class="h2">Meet <em>Dr. Rajvee</em><br>Patel, BDS MDS</h2>
+      <div class="rule"></div>
+      <p class="about-body">Dr. Rajvee Patel is one of India's most respected implantologists and cosmetic dentists. With over 15 years of transforming smiles, she blends clinical mastery with an artist's eye for results that feel entirely natural.</p>
+      <p class="about-body">She completed her BDS with distinction and pursued her MDS specialisation in Prosthodontics &amp; Implantology, holding fellowships from prestigious dental academies across Asia and Europe.</p>
+      <div class="about-feats">
+        <div class="af">BDS &amp; MDS Specialist</div>
+        <div class="af">2000+ Implants Placed</div>
+        <div class="af">International Fellowships</div>
+        <div class="af">Painless Gentle Approach</div>
+        <div class="af">Digital Smile Design</div>
+        <div class="af">Flexible EMI Options</div>
+      </div>
+      <div style="margin-top:36px">
+        <button class="btn-gold" onclick="openModal(event)">Book a Consultation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section id="ba" class="sec sec-dark">
+  <div class="ba-header rv">
+    <div class="tag tag-dark">Real Transformations</div>
+    <h2 class="h2 h2-light">Before &amp; <em>After</em></h2>
+    <div class="rule"></div>
+    <p style="color:rgba(255,255,255,.4);font-size:.84rem;font-weight:300;max-width:480px">See how our patients have been transformed through precision dentistry and personalised care.</p>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-item rv">
+      <div class="ba-pair" style="height:100%">
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700&q=80&fit=crop&crop=face" alt="Before implants" style="filter:brightness(.4) grayscale(.6) saturate(.4)">
+          <span class="ba-pill before">Before</span>
+        </div>
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1542596768-5d1d21f1cf98?w=700&q=80&fit=crop&crop=face" alt="After implants" style="filter:brightness(.65) saturate(1.1)">
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Full Mouth Implants</div>
+        <div class="ba-time">Treatment Duration &middot; 3 Months</div>
+      </div>
+    </div>
+    <div class="ba-item rv rv-d1">
+      <div class="ba-pair">
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=600&q=80&fit=crop&crop=face" alt="Before veneers" style="filter:brightness(.38) grayscale(.65) saturate(.4)">
+          <span class="ba-pill before">Before</span>
+        </div>
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&fit=crop&crop=face" alt="After veneers" style="filter:brightness(.65) saturate(1.1)">
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Porcelain Veneers</div>
+        <div class="ba-time">Treatment Duration &middot; 2 Weeks</div>
+      </div>
+    </div>
+    <div class="ba-item rv rv-d2">
+      <div class="ba-pair">
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&q=80&fit=crop&crop=face" alt="Before makeover" style="filter:brightness(.35) grayscale(.7) saturate(.4)">
+          <span class="ba-pill before">Before</span>
+        </div>
+        <div class="ba-half">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&fit=crop&crop=face" alt="After makeover" style="filter:brightness(.62) saturate(1.1)">
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Complete Smile Makeover</div>
+        <div class="ba-time">Treatment Duration &middot; 6 Weeks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi" class="sec">
+  <div class="rv">
+    <div class="tag">Patient Stories</div>
+    <h2 class="h2">What Our Patients <em>Say</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="tc rv rv-d1">
+      <div class="tc-q">"</div>
+      <p class="tc-text">Dr. Rajvee Patel completely transformed my confidence. I had been hiding my smile for years. After my implants, I genuinely cannot stop smiling. The entire team is exceptional — professional, warm, and genuinely caring.</p>
+      <div class="tc-foot"><div class="tc-av">PM</div><div><div class="tc-name">Priya Mehta</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+    </div>
+    <div class="tc rv rv-d2">
+      <div class="tc-q">"</div>
+      <p class="tc-text">I was terrified of dental work. Dr. Patel's gentle approach put me completely at ease. The clinic is stunning and the technology is state-of-the-art. Absolutely worth every rupee.</p>
+      <div class="tc-foot"><div class="tc-av">RS</div><div><div class="tc-name">Rahul Shah</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+    </div>
+    <div class="tc rv rv-d3">
+      <div class="tc-q">"</div>
+      <p class="tc-text">My veneers are absolutely stunning. Everyone asks if they are real. The attention to detail and personalised care at Smile Care is unlike anything I have experienced. Truly a premium experience.</p>
+      <div class="tc-foot"><div class="tc-av">NK</div><div><div class="tc-name">Neha Kapoor</div><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec sec-dark" style="padding-bottom:0">
+  <div class="rv">
+    <div class="tag tag-dark">Our Clinic</div>
+    <h2 class="h2 h2-light">A Space Designed for <em>Comfort</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="gal-strip">
+    <div class="gi rv"><img src="4954f518c2adb59638f8a7c4d4604ed5.jpg" alt="Treatment Room"><div class="gi-label"><span>Treatment Room</span></div></div>
+    <div class="gi rv rv-d1"><img src="33d99d7e2776f5997c139215d24f2f0c.jpg" alt="Reception"><div class="gi-label"><span>Reception</span></div></div>
+    <div class="gi rv rv-d2"><img src="Gemini_Generated_Image_3jn1783jn1783jn1.png" alt="Patient Care"><div class="gi-label"><span>Patient Care</span></div></div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2 class="rv">Begin Your Smile Transformation Today</h2>
+  <p class="rv">Complimentary consultation &middot; Flexible payment &middot; Painless experience</p>
+  <button class="btn-dark rv" onclick="openModal(event)">&#10022; &nbsp; Reserve Your Appointment</button>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="sec sec-dark">
+  <div class="contact-grid">
+    <div class="rv">
+      <div class="tag tag-dark">Get In Touch</div>
+      <h2 class="h2 h2-light">Let's <em>Talk</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:.86rem;line-height:1.85;color:rgba(255,255,255,.45);font-weight:300;margin-bottom:36px">Our team is here to guide you through every step of your smile journey.</p>
+      <div class="contact-details">
+        <div class="cd"><div class="cd-icon">&#128222;</div><div><div class="cd-label">Phone</div><div class="cd-val">+91 98765 43210</div></div></div>
+        <div class="cd"><div class="cd-icon">&#9993;</div><div><div class="cd-label">Email</div><div class="cd-val">hello@smilecaredental.in</div></div></div>
+        <div class="cd"><div class="cd-icon">&#128205;</div><div><div class="cd-label">Location</div><div class="cd-val">Anand, Gujarat, India</div></div></div>
+        <div class="cd"><div class="cd-icon">&#128336;</div><div><div class="cd-label">Hours</div><div class="cd-val">Monday &ndash; Saturday &middot; 9AM &ndash; 7PM</div></div></div>
+      </div>
+    </div>
+    <div class="rv rv-d2">
+      <div style="margin-bottom:20px">
+        <div class="tag tag-dark">Quick Booking</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);font-weight:400">Schedule a Visit</h3>
+      </div>
+      <div class="contact-form">
+        <div class="cf-row">
+          <div class="cf-g"><label>Your Name</label><input type="text" placeholder="Priya Shah"></div>
+          <div class="cf-g"><label>Phone</label><input type="tel" placeholder="+91 98765 00000"></div>
+        </div>
+        <div class="cf-g"><label>Service</label>
+          <select><option value="">Select a service&hellip;</option><option>Dental Implants</option><option>Cosmetic Dentistry</option><option>Teeth Whitening</option><option>Orthodontics</option><option>Crowns &amp; Bridges</option><option>General Consultation</option></select>
+        </div>
+        <div class="cf-g"><label>Message</label><textarea placeholder="Tell us about your dental concerns&hellip;"></textarea></div>
+        <button class="btn-gold" onclick="openModal(event)" style="padding:14px;width:100%;text-align:center">Send &amp; Book &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="fl-brand">Smile <em>Care</em></div>
+      <p class="fl-desc">Dental &amp; Implant Center led by Dr. Rajvee Patel. Delivering world-class smiles through artistry, technology, and compassionate care since 2010.</p>
+    </div>
+    <div>
+      <div class="fl-title">Services</div>
+      <ul class="fl-links"><li><a href="#">Dental Implants</a></li><li><a href="#">Cosmetic Dentistry</a></li><li><a href="#">Teeth Whitening</a></li><li><a href="#">Orthodontics</a></li><li><a href="#">Crowns &amp; Bridges</a></li></ul>
+    </div>
+    <div>
+      <div class="fl-title">Clinic</div>
+      <ul class="fl-links"><li><a href="#about">About Dr. Patel</a></li><li><a href="#ba">Patient Results</a></li><li><a href="#testi">Testimonials</a></li><li><a href="#gallery">Gallery</a></li></ul>
+    </div>
+    <div>
+      <div class="fl-title">Contact</div>
+      <ul class="fl-links"><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="mailto:hello@smilecaredental.in">hello@smilecaredental.in</a></li><li><a href="#">Anand, Gujarat</a></li><li><a href="#">Mon&ndash;Sat: 9AM&ndash;7PM</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2025 Smile Care Dental &amp; Implant Center &middot; Dr. Rajvee Patel</div>
+    <div class="footer-copy">Crafted with care &#10022;</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modalBg" onclick="bgClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-tag2">&#10022; Premium Consultation</div>
+      <h3 class="modal-title">Book Your Appointment</h3>
+      <button class="modal-x" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="mForm">
+      <div class="mf-row">
+        <div class="mf-g"><label>First Name</label><input type="text" id="mf1" placeholder="Priya"></div>
+        <div class="mf-g"><label>Last Name</label><input type="text" placeholder="Shah"></div>
+      </div>
+      <div class="mf-row">
+        <div class="mf-g"><label>Phone</label><input type="tel" id="mf2" placeholder="+91 98765 00000"></div>
+        <div class="mf-g"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+      </div>
+      <div class="mf-row">
+        <div class="mf-g"><label>Preferred Date</label><input type="date" id="mfdate"></div>
+        <div class="mf-g"><label>Preferred Time</label>
+          <select><option value="">Select time&hellip;</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option><option>06:00 PM</option></select>
+        </div>
+      </div>
+      <div class="mf-g"><label>Treatment Interest</label>
+        <select><option value="">Select a service&hellip;</option><option>Dental Implants</option><option>Cosmetic Dentistry / Veneers</option><option>Teeth Whitening</option><option>Orthodontics / Aligners</option><option>Crowns &amp; Bridges</option><option>Preventive Care</option><option>Full Smile Makeover</option><option>General Consultation</option></select>
+      </div>
+      <div class="mf-g"><label>Additional Notes</label><textarea placeholder="Tell us about your dental concerns or questions&hellip;"></textarea></div>
+      <button class="mf-submit" onclick="submitForm()">&#10022; &nbsp; Confirm My Appointment</button>
+    </div>
+    <div class="success-panel" id="successPanel">
+      <div class="sp-icon">&#10022;</div>
+      <div class="sp-title">Appointment Requested!</div>
+      <p class="sp-msg">Thank you! Our team will confirm your appointment with Dr. Rajvee Patel within 2 hours.<br><br>We look forward to welcoming you to Smile Care.</p>
+      <button class="btn-gold" style="margin-top:24px" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cur=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.svc-card,.ba-item,.gi,.tc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('intro').classList.add('out');
+    setTimeout(()=>document.getElementById('intro').style.display='none',900);
+  },3000);
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',window.scrollY>60);
+});
+function toggleNav(){document.getElementById('ham').classList.toggle('open');document.getElementById('mobileNav').classList.toggle('open')}
+function closeNav(){document.getElementById('ham').classList.remove('open');document.getElementById('mobileNav').classList.remove('open')}
+let cur_s=0;
+const slides=document.querySelectorAll('.hero-slide');
+const dots=document.querySelectorAll('.hero-dot');
+function goSlide(n){slides[cur_s].classList.remove('active');dots[cur_s].classList.remove('on');cur_s=n;slides[cur_s].classList.add('active');dots[cur_s].classList.add('on')}
+setInterval(()=>goSlide((cur_s+1)%slides.length),5500);
+const rvEls=document.querySelectorAll('.rv');
+const rvo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}})},{threshold:.1});
+rvEls.forEach(el=>rvo.observe(el));
+const statEls=document.querySelectorAll('.stat');
+const so=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');so.unobserve(e.target)}})},{threshold:.3});
+statEls.forEach(el=>so.observe(el));
+function openModal(e){if(e)e.preventDefault();document.getElementById('modalBg').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modalBg').classList.remove('open');document.body.style.overflow='';setTimeout(()=>{document.getElementById('mForm').style.display='';document.getElementById('successPanel').classList.remove('show')},400)}
+function bgClick(e){if(e.target===document.getElementById('modalBg'))closeModal()}
+function submitForm(){if(!document.getElementById('mf1').value||!document.getElementById('mf2').value){alert('Please enter your name and phone number.');return}document.getElementById('mForm').style.display='none';document.getElementById('successPanel').classList.add('show')}
+document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('mfdate');if(d)d.min=new Date().toISOString().split('T')[0]});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
